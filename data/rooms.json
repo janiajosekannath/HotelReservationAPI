@@ -1,0 +1,16 @@
+[
+  {
+    "roomId": "R-6396db24-cf72-4cd5-9e51-821a8f9925aa",
+    "roomNumber": "101",
+    "roomType": "STANDARD",
+    "pricePerNight": 2000,
+    "status": "AVAILABLE"
+  },
+  {
+    "roomId": "R-e05764af-a46e-438a-bd49-6d3d970131cb",
+    "roomNumber": "109",
+    "roomType": "DELUXE",
+    "pricePerNight": 3000,
+    "status": "AVAILABLE"
+  }
+]

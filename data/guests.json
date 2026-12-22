@@ -1,0 +1,14 @@
+[
+  {
+    "guestId": "G-4417ddb4-38da-4001-aebc-c8efd1431bf4",
+    "name": "Anu",
+    "email": "anu@gmail.com",
+    "phone": "9876543210"
+  },
+  {
+    "guestId": "G-a89b51af-81fb-4290-a828-205e3fa2cc06",
+    "name": "Maria",
+    "email": "maria@example.com",
+    "phone": "9876565434"
+  }
+]
