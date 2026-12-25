@@ -16,6 +16,8 @@ app.use('/api/bookings', require('./routes/bookingRoutes'));
 
 app.use('/api/bookings', require('./routes/bookingRoutes'));
 
+app.use('/api/payments', require('./routes/paymentRoutes'));
+
 app.use('/api/service-requests', require('./routes/serviceRequestRoutes'));
 
 

@@ -35,7 +35,16 @@ The test data was not kept permanently.
 | Update to COMPLETED | PATCH | `/api/service-requests/:id` | Created request ID, status `COMPLETED` | `200`, status changed to `COMPLETED` | `200`; status `COMPLETED` | PASS |
 | Update invalid request ID | PATCH | `/api/service-requests/:id` | Request ID `SR-INVALID` | `404`, request not found | `404`; `Service request not found` | PASS |
 | Update invalid status | PATCH | `/api/service-requests/:id` | Created request ID, status `DONE` | `400`, invalid status error | `400`; `Invalid status` | PASS |
-| Payment APIs | - | `/api/payments/*` | Not tested | Payment module should be ready later | Payment module is not implemented by Member 3 | PENDING |
+| Failed payment | POST | `/api/payments` | `B002`, `6000`, `simulateFailure` | `201`, status `FAILED` | `201`, as expected | PASS |
+| Valid payment | POST | `/api/payments` | `B002`, `6000`, `UPI` | `201`, status `SUCCESS` | `201`, as expected | PASS |
+| Duplicate payment | POST | `/api/payments` | `B002` again | `409`, already paid | `409`, as expected | PASS |
+| Negative amount | POST | `/api/payments` | amount `-500` | `400`, positive number error | `400`, as expected | PASS |
+| Wrong amount | POST | `/api/payments` | amount `100` | `400`, exact amount error | `400`, as expected | PASS |
+| Invalid method | POST | `/api/payments` | method `CHEQUE` | `400`, invalid method error | `400`, as expected | PASS |
+| Cancelled booking payment | POST | `/api/payments` | booking `B001` | `400`, cancelled booking error | `400`, as expected | PASS |
+| Invalid booking payment | POST | `/api/payments` | booking `B999` | `404`, booking not found | `404`, as expected | PASS |
+| Get booking payments | GET | `/api/payments/booking/:bookingId` | `B002` | `200`, payment array returned | `200`, as expected | PASS |
+| Get invalid booking payments | GET | `/api/payments/booking/:bookingId` | `B999` | `404`, booking not found | `404`, as expected | PASS |
 
 ## Expected error tests
 
@@ -59,8 +68,8 @@ No unexpected failures occurred during this test run.
 
 ## Payment status
 
-Payment APIs are marked PENDING because Member 3 has not completed the
-Payment module. No payment behavior was invented or tested.
+The Payment module is implemented. It was tested on 25 December 2026 on a copy
+of the project, using the requests in the Postman collection.
 
 ## Cleanup
 
