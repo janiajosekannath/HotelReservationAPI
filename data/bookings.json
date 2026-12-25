@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "bookingId": "B001",
+    "guestId": "G-4417ddb4-38da-4001-aebc-c8efd1431bf4",
+    "roomId": "R-6396db24-cf72-4cd5-9e51-821a8f9925aa",
+    "checkInDate": "2027-01-10",
+    "checkOutDate": "2027-01-13",
+    "nights": 3,
+    "totalAmount": 6000,
+    "status": "CANCELLED"
+  },
+  {
+    "bookingId": "B002",
+    "guestId": "G-4417ddb4-38da-4001-aebc-c8efd1431bf4",
+    "roomId": "R-6396db24-cf72-4cd5-9e51-821a8f9925aa",
+    "checkInDate": "2027-01-10",
+    "checkOutDate": "2027-01-13",
+    "nights": 3,
+    "totalAmount": 6000,
+    "status": "CONFIRMED"
+  }
+]
