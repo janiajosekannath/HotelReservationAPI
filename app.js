@@ -12,6 +12,10 @@ app.use('/api/guests', require('./routes/guestRoutes'));
 
 app.use('/api/rooms', require('./routes/roomRoutes'));
 
+app.use('/api/bookings', require('./routes/bookingRoutes'));
+
+app.use('/api/bookings', require('./routes/bookingRoutes'));
+
 
 app.get('/', (req, res) => {
     res.json({
