@@ -1,3 +1,4 @@
+require('./utils/bookingEventListeners');
 const app = require('./app');
 
 const PORT = 5000;
