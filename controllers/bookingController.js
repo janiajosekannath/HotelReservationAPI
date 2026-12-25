@@ -8,6 +8,7 @@ const { getAllGuests } = require('../models/guestModel');
 
 const { getAllRooms } = require('../models/roomModel');
 
+const bookingEvents = require('../utils/bookingEvents');
 
 function generateBookingId(bookings) {
     const number = bookings.length + 1;
@@ -113,6 +114,8 @@ async function createBooking(req, res, next) {
 
         await saveBookings(bookings);
 
+        bookingEvents.emit('bookingCreated', newBooking);
+
         return res.status(201).json({
             success: true,
             message: 'Booking created successfully',
@@ -125,18 +128,51 @@ async function createBooking(req, res, next) {
 }
      
 
+
 async function getAllBookingsController(req, res, next) {
     try {
-        const bookings = await getAllBookings();
+        const { status, date } = req.query;
 
-        res.status(200).json({
+        let bookings = await getAllBookings();
+
+        if (status) {
+            bookings = bookings.filter(
+                booking => booking.status === status.toUpperCase()
+            );
+        }
+
+        if (date) {
+            const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+            const requestedDate = new Date(`${date}T00:00:00Z`);
+
+            if (
+                !datePattern.test(date) ||
+                isNaN(requestedDate.getTime()) ||
+                requestedDate.toISOString().slice(0, 10) !== date
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'Invalid date. Use YYYY-MM-DD format.'
+                });
+            }
+
+            bookings = bookings.filter(booking =>
+                booking.checkInDate <= date &&
+                booking.checkOutDate > date
+            );
+        }
+
+        return res.status(200).json({
             success: true,
+            count: bookings.length,
             bookings
         });
+
     } catch (error) {
         next(error);
     }
 }
+
 
 async function getBookingByIdController(req, res, next) {
     try {
@@ -157,6 +193,29 @@ async function getBookingByIdController(req, res, next) {
         next(error);
     }
 }
+
+
+async function getBookingsByGuestIdController(req, res, next) {
+    try {
+        const { guestId } = req.params;
+
+        const bookings = await getAllBookings();
+
+        const guestBookings = bookings.filter(
+            booking => booking.guestId === guestId
+        );
+
+        return res.status(200).json({
+            success: true,
+            count: guestBookings.length,
+            bookings: guestBookings
+        });
+
+    } catch (error) {
+        next(error);
+    }
+}
+
 
 async function cancelBooking(req, res, next) {
     try {
@@ -184,6 +243,8 @@ async function cancelBooking(req, res, next) {
 
         await saveBookings(bookings);
 
+        bookingEvents.emit('bookingCancelled', booking);
+
         return res.status(200).json({
             success: true,
             message: 'Booking cancelled successfully',
@@ -199,5 +260,6 @@ module.exports = {
     createBooking,
     getAllBookingsController,
     getBookingByIdController,
+    getBookingsByGuestIdController,
     cancelBooking
 };
