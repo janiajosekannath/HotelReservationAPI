@@ -78,17 +78,20 @@ HotelReservationAPI/
 │   ├── guestController.js
 │   ├── roomController.js
 │   ├── bookingController.js
-│   └── serviceRequestController.js
+│   ├── serviceRequestController.js
+│   └── paymentController.js
 ├── models/
 │   ├── guestModel.js
 │   ├── roomModel.js
 │   ├── bookingModel.js
-│   └── serviceRequestModel.js
+│   ├── serviceRequestModel.js
+│   └── paymentModel.js
 ├── routes/
 │   ├── guestRoutes.js
 │   ├── roomRoutes.js
 │   ├── bookingRoutes.js
-│   └── serviceRequestRoutes.js
+│   ├── serviceRequestRoutes.js
+│   └── paymentRoutes.js
 ├── data/
 │   ├── guests.json
 │   ├── rooms.json
@@ -273,10 +276,28 @@ Example PATCH body:
 
 ### Payment APIs
 
-Payment APIs are not ready. Member 3 has not completed the Payment module.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/payments` | Record a payment |
+| GET | `/api/payments/booking/:bookingId` | Get payments for one booking |
 
-The Postman collection contains a Payment folder as a placeholder only.
-No payment request behavior has been invented.
+Example POST body:
+
+```json
+{
+  "bookingId": "B002",
+  "amount": 6000,
+  "method": "UPI"
+}
+```
+
+Business rules:
+
+- Methods are `UPI`, `CARD` or `CASH`.
+- The amount must equal the booking total. Partial payments are not allowed.
+- Cancelled bookings cannot be paid.
+- A booking can have only one successful payment.
+- Payments are simulated. Send `"simulateFailure": true` to record a `FAILED` payment.
 
 ## HTTP status codes
 
@@ -284,6 +305,7 @@ No payment request behavior has been invented.
 - `201` - A new record was created.
 - `400` - The input is invalid or missing.
 - `404` - The requested record was not found.
+- `409` - The request conflicts with an existing record.
 - `500` - An unexpected server error occurred.
 
 ## Test with Postman
@@ -319,7 +341,7 @@ The collection test scripts check status codes and response fields.
 
 - **Member 1:** Guest APIs and guest JSON storage.
 - **Member 2:** Room APIs and room JSON storage.
-- **Member 3:** Payment APIs. Not completed yet.
+- **Member 3:** Payment APIs and payment JSON storage.
 - **Member 4:** Service Request APIs and service request JSON storage.
 
 The existing Booking module is used by the project and by the Service Request
